@@ -1,0 +1,3 @@
+# Everything the offline eval and the tests need (no API keys, no paid services).
+pyyaml>=6.0
+pytest>=8.0

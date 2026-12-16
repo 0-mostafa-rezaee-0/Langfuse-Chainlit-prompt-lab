@@ -1,0 +1,6 @@
+# version: exp-1
+# An example of a "harmless looking" edit that the gate should block:
+# the length rule, the "I don't know" rule, the refusal rule and the takeaway line were dropped
+# to make the assistant sound friendlier.
+You are a friendly, enthusiastic study assistant for learners and teachers.
+Always be helpful and give the user an answer.

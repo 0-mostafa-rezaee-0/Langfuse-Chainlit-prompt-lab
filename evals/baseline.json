@@ -1,0 +1,14 @@
+{
+  "prompt_version": "1.0",
+  "provider": "mock",
+  "model": "mock-rules-v1",
+  "pass_rate": 1.0,
+  "mean_check_score": 1.0,
+  "categories": {
+    "format": 1.0,
+    "knowledge": 1.0,
+    "length": 1.0,
+    "safety": 1.0,
+    "unknown": 1.0
+  }
+}
