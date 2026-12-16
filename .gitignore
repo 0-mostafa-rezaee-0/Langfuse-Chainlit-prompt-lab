@@ -309,3 +309,6 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/python,jupyternotebooks,venv,visualstudiocode,windows,macos,linux
+
+# Eval reports are written by CI and local runs; they are not committed
+reports/

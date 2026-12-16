@@ -1,0 +1,50 @@
+# Prompt regression gate: runs on every pull request and on pushes to main.
+# It uses the offline mock provider, so it needs no API keys and costs nothing.
+# The job fails (red check) when the eval quality drops below the gate in evals/gate.yaml.
+name: Prompt regression gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-eval.txt
+
+      - name: Install eval dependencies
+        run: pip install -r requirements-eval.txt
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Prompt regression eval (quality gate)
+        env:
+          PROMPTLAB_PROVIDER: mock
+        run: python -m promptlab.evaluate --report reports/eval_report.md --json reports/eval_results.json
+
+      - name: Add report to the run summary
+        if: always()
+        run: |
+          if [ -f reports/eval_report.md ]; then cat reports/eval_report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-eval-report
+          path: reports/
+          if-no-files-found: ignore
