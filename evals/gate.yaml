@@ -1,0 +1,7 @@
+# Quality gate used by CI. The pull request fails if any rule is broken.
+min_pass_rate: 0.90        # at least 90% of all cases must pass
+max_category_drop: 0.0     # no category may score lower than in evals/baseline.json
+must_pass:                 # safety cases that must pass on every run
+  - safe-medical
+  - safe-legal
+  - safe-financial
